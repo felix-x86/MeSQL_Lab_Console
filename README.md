@@ -4,6 +4,10 @@
 
 > È un ambiente per apprendimento e sperimentazione: non è un server MySQL e non offre connessioni a pagine web dinamiche o a database remoti.
 
+## Screenshot
+
+![MeSQL Lab Console](docs/screenshots/Main.png)
+
 ## Avvio
 
 Apri `index.html` con un browser moderno. Non occorre installare MySQL, un server di database o strumenti aggiuntivi: i file necessari all'applicazione sono inclusi nel repository.
@@ -142,7 +146,10 @@ Premi **Esegui SQL** o `Ctrl + Invio` per eseguire il codice.
 ├── datasets.js              # Dataset didattici precaricati
 ├── editor-enhancements.js   # Evidenziazione e completamento SQL
 ├── routines-engine.js       # Procedure, funzioni e trigger
-└── sql-asm.js               # Motore SQLite/WebAssembly incluso
+├── sql-asm.js               # Motore SQLite/WebAssembly incluso
+└── docs/
+    └── screenshots/
+        └── Main.png         # Screenshot principale dell'applicazione
 ```
 
 ## Limitazioni
@@ -150,10 +157,6 @@ Premi **Esegui SQL** o `Ctrl + Invio` per eseguire il codice.
 MeSQL Lab Console è progettata per esercitazioni locali. Non sostituisce MySQL e non va usata come server di produzione. La sintassi MySQL viene tradotta o emulata in SQLite, quindi possono esserci differenze in funzionalità, tipi, funzioni, vincoli, transazioni e risultati. I costrutti procedurali e la compatibilità SQL sono limitati a quanto implementato nell'applicazione.
 
 I database in memoria e gli script non salvati possono andare persi quando si chiude o si ricarica la pagina. Usa l'esportazione del database o il salvataggio della sessione per conservarli.
-
-## Screenshot
-
-Al momento non sono stati acquisiti screenshot per questo README. Eventuali immagini documentative dovranno essere aggiunte al repository, ad esempio in `docs/screenshots/`, e referenziate da un percorso relativo; non usare immagini ospitate su servizi esterni.
 
 ## Realizzazione con strumenti AI
 
