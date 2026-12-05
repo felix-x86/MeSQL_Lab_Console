@@ -1,0 +1,1836 @@
+/* ========================================================================= */
+/* 1. VARIABILI TEMA (DEFAULT: CHIARO)                                       */
+/* ========================================================================= */
+:root {
+  color-scheme: light;
+  --bg-app: #f4f6f9;
+  --bg-panel: #ffffff;
+  --bg-subpanel: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-hover: #e2e8f0;
+  --border: #d1d9e6;
+  --border-dashed: #e2e8f0;
+  --row-border: #eef2f6;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --accent: #00618a;
+  --accent-hover: #004b6b;
+  --accent-soft: #eef7fb;
+  --mysql-orange: #e48e00;
+  --table-title: #0f766e;
+  --success-bg: #ecfdf5;
+  --success-border: #10b981;
+  --success-text: #065f46;
+  --error-bg: #fef2f2;
+  --error-border: #ef4444;
+  --error-text: #991b1b;
+
+  /* Colori sintassi SQL (Chiaro) */
+  --tok-keyword: #005cc5;
+  --tok-func: #6f42c1;
+  --tok-comment: #16a34a;
+  --tok-string: #c2410c;
+  --tok-number: #0369a1;
+  --tok-var: #b45309;
+
+  --font-mono: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========================================================================= */
+/* 2. VARIABILI TEMA SCURO (ATTIVATO DA JS VIA data-theme="dark")             */
+/* ========================================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-subpanel: #162032;
+  --bg-input: #0b1120;
+  --bg-hover: #334155;
+  --border: #334155;
+  --border-dashed: #293548;
+  --row-border: #263244;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --mysql-orange: #fbbf24;
+  --table-title: #2dd4bf;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: #10b981;
+  --success-text: #6ee7b7;
+  --error-bg: rgba(239, 68, 68, 0.15);
+  --error-border: #ef4444;
+  --error-text: #fca5a5;
+
+  /* Colori sintassi SQL (Scuro) */
+  --tok-keyword: #60a5fa;
+  --tok-func: #c084fc;
+  --tok-comment: #4ade80;
+  --tok-string: #fb923c;
+  --tok-number: #38bdf8;
+  --tok-var: #fbbf24;
+}
+
+/* ========================================================================= */
+/* 2A. TEMA EXTRADARK (NERO OSSIDIANA / OLED ULTRA-SCURO)                    */
+/* ========================================================================= */
+html[data-theme="extradark"] {
+  color-scheme: dark;
+  --bg-app: #05070a;
+  --bg-panel: #0b0e14;
+  --bg-subpanel: #080a0f;
+  --bg-input: #030407;
+  --bg-hover: #161b26;
+  --border: #1b2230;
+  --border-dashed: #151b26;
+  --row-border: #121721;
+  --text-main: #e2e8f0;
+  --text-muted: #7c8ba1;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --mysql-orange: #f59e0b;
+  --table-title: #2dd4bf;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: #059669;
+  --success-text: #6ee7b7;
+  --error-bg: rgba(239, 68, 68, 0.13);
+  --error-border: #dc2626;
+  --error-text: #fca5a5;
+
+  --tok-keyword: #60a5fa;
+  --tok-func: #c084fc;
+  --tok-comment: #4ade80;
+  --tok-string: #fb923c;
+  --tok-number: #38bdf8;
+  --tok-var: #fbbf24;
+}
+
+/* ========================================================================= */
+/* 2B. TEMA VERDE BOSCO (SCURO EMERALD/PINE)                                 */
+/* ========================================================================= */
+html[data-theme="forest"] {
+  color-scheme: dark;
+  --bg-app: #0c1713;
+  --bg-panel: #13241e;
+  --bg-subpanel: #0f1d18;
+  --bg-input: #09130f;
+  --bg-hover: #1e382f;
+  --border: #234237;
+  --border-dashed: #1c362d;
+  --row-border: #193028;
+  --text-main: #ecfdf5;
+  --text-muted: #86efac;
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --mysql-orange: #fbbf24;
+  --table-title: #5eead4;
+  --success-bg: rgba(16, 185, 129, 0.18);
+  --success-border: #10b981;
+  --success-text: #6ee7b7;
+  --error-bg: rgba(248, 113, 113, 0.16);
+  --error-border: #f87171;
+  --error-text: #fca5a5;
+
+  --tok-keyword: #34d399;
+  --tok-func: #a7f3d0;
+  --tok-comment: #6ee7b7;
+  --tok-string: #fcd34d;
+  --tok-number: #38bdf8;
+  --tok-var: #fbbf24;
+}
+
+/* ========================================================================= */
+/* 2C. TEMA VERDE SALVIA (TONALITÀ OLIVA MORBIDA E RIPOSANTE)                 */
+/* ========================================================================= */
+html[data-theme="sage"] {
+  color-scheme: dark;
+  --bg-app: #181c17;
+  --bg-panel: #222820;
+  --bg-subpanel: #1d221b;
+  --bg-input: #141813;
+  --bg-hover: #2f382c;
+  --border: #3a4536;
+  --border-dashed: #30392d;
+  --row-border: #2a3327;
+  --text-main: #eef2eb;
+  --text-muted: #a3b19c;
+  --accent: #8fb37d;
+  --accent-hover: #799e67;
+  --accent-soft: rgba(143, 179, 125, 0.16);
+  --mysql-orange: #e0a958;
+  --table-title: #a8cf95;
+  --success-bg: rgba(132, 169, 115, 0.18);
+  --success-border: #84a973;
+  --success-text: #c2deb4;
+  --error-bg: rgba(217, 119, 119, 0.18);
+  --error-border: #d97777;
+  --error-text: #f2b8b8;
+
+  --tok-keyword: #9bc487;
+  --tok-func: #d4b886;
+  --tok-comment: #7d9673;
+  --tok-string: #e5a96c;
+  --tok-number: #8ec5c9;
+  --tok-var: #e6c675;
+}
+
+/* ========================================================================= */
+/* 2D. TEMA AMBRA / TERRACOTTA (GIALLO SCURO CALDO TENDENTE AL ROSSO)        */
+/* ========================================================================= */
+html[data-theme="amber"] {
+  color-scheme: dark;
+  --bg-app: #1c1410;
+  --bg-panel: #271c16;
+  --bg-subpanel: #211712;
+  --bg-input: #160f0c;
+  --bg-hover: #38271e;
+  --border: #473126;
+  --border-dashed: #3b281f;
+  --row-border: #33221a;
+  --text-main: #f7ece4;
+  --text-muted: #c7a995;
+  --accent: #e07a3f;
+  --accent-hover: #c9652c;
+  --accent-soft: rgba(224, 122, 63, 0.17);
+  --mysql-orange: #f2a93b;
+  --table-title: #ebb067;
+  --success-bg: rgba(132, 169, 92, 0.18);
+  --success-border: #84a95c;
+  --success-text: #bfd9a3;
+  --error-bg: rgba(220, 88, 74, 0.2);
+  --error-border: #dc584a;
+  --error-text: #f5aba3;
+
+  --tok-keyword: #eb8c4c;
+  --tok-func: #f2be6b;
+  --tok-comment: #9c826b;
+  --tok-string: #e06c53;
+  --tok-number: #e8b85a;
+  --tok-var: #f59e42;
+}
+
+/* ========================================================================= */
+/* 2E. TEMA AQUA LEOPARD (ISPIRATO A MAC OS X LEOPARD)                       */
+/* ========================================================================= */
+html[data-theme="aqua"] {
+  color-scheme: light;
+  --bg-app: #dfe4ea;
+  --bg-panel: #f3f5f8;
+  --bg-subpanel: #e3e7ed;
+  --bg-input: #ffffff;
+  --bg-hover: #cfd8e3;
+  --border: #b4becb;
+  --border-dashed: #cbd3de;
+  --row-border: #e2e7ef;
+  --text-main: #1d2530;
+  --text-muted: #526071;
+  --accent: #1d7fe2;
+  --accent-hover: #1467bd;
+  --accent-soft: rgba(29, 127, 226, 0.14);
+  --mysql-orange: #d97706;
+  --table-title: #1665b8;
+  --success-bg: #e3f5ea;
+  --success-border: #2da44e;
+  --success-text: #166534;
+  --error-bg: #fde8e8;
+  --error-border: #dc2626;
+  --error-text: #991b1b;
+
+  --tok-keyword: #1565c0;
+  --tok-func: #00838f;
+  --tok-comment: #5c7080;
+  --tok-string: #c62828;
+  --tok-number: #0277bd;
+  --tok-var: #b45309;
+}
+
+/* Effetti lucidi e riflessi Aqua stile Mac OS X Leopard */
+html[data-theme="aqua"] header {
+  background: linear-gradient(180deg, #eef1f5 0%, #cfd5de 100%);
+  border-bottom: 1px solid #9aa4b2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="aqua"] .panel-title,
+html[data-theme="aqua"] .toolbar {
+  background: linear-gradient(180deg, #eef1f6 0%, #dce1e9 100%);
+  border-color: #b4becb;
+}
+
+html[data-theme="aqua"] button {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e8ef 100%);
+  border-color: #9ea9b8;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="aqua"] button:hover {
+  background: linear-gradient(180deg, #f7faff 0%, #d6e4f7 100%);
+  border-color: #6a9ed4;
+}
+
+html[data-theme="aqua"] button.btn-primary {
+  background: linear-gradient(180deg, #6cb6ff 0%, #2684eb 50%, #166fd6 51%, #3897f7 100%);
+  border-color: #1558a8;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="aqua"] button.btn-primary:hover {
+  background: linear-gradient(180deg, #7ec0ff 0%, #328ef2 50%, #1d79e0 51%, #49a2ff 100%);
+}
+
+html[data-theme="aqua"] .active-tag {
+  background: linear-gradient(180deg, #5ba8f7 0%, #1c74d9 100%);
+  color: #ffffff;
+}
+
+/* ========================================================================= */
+/* 3. RESET E LAYOUT GENERALE                                                */
+/* ========================================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================================================================= */
+/* 4. HEADER E SELETTORI DATABASE / DATASET                                  */
+/* ========================================================================= */
+header {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+header h1 span {
+  color: var(--mysql-orange);
+}
+
+.db-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.db-controls button {
+  padding: 3px 8px;
+  font-size: 0.74rem;
+  height: 27px;
+  white-space: nowrap;
+}
+
+.db-controls button.btn-icon-only {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.db-controls button.btn-trash-red {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.db-controls button.btn-trash-red:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.db-selector-wrapper {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-subpanel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 3px 0 7px;
+  height: 27px;
+  gap: 4px;
+}
+
+.db-selector-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.db-selector-wrapper label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+select#dbSelect,
+select#datasetSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 2px 20px 2px 3px;
+  font-size: 0.76rem;
+  min-width: 98px;
+  max-width: 175px;
+  height: 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+select#datasetSelect {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+select#dbSelect option,
+select#datasetSelect option {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+}
+
+.status-pill,
+button.status-pill-btn {
+  font-size: 0.71rem;
+  padding: 3px 8px;
+  height: 26px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button.status-pill-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] button.status-pill-btn:hover {
+  color: #0f172a;
+}
+
+/* Finestra Modale Crediti */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-subpanel);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.modal-body {
+  padding: 16px;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-highlight-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.modal-highlight-box p {
+  margin-top: 4px;
+  color: var(--text-main);
+}
+
+.modal-specs {
+  list-style: none;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-footer {
+  padding: 10px 16px;
+  background: var(--bg-subpanel);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Impedisce selezione testo accidentale al doppio click nella sidebar */
+.db-node-header,
+.table-title-span,
+.column-list li,
+.routine-item,
+.var-item {
+  user-select: none;
+}
+
+/* ========================================================================= */
+/* 5. WORKSPACE E SIDEBAR SINISTRA (SCHEMA + ROUTINES + VARIABILI)           */
+/* ========================================================================= */
+.workspace {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+aside {
+  width: 315px;
+  min-width: 200px;
+  max-width: 560px;
+  flex-shrink: 0;
+  background-color: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+aside.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden;
+  border: none;
+}
+
+.vertical-splitter {
+  width: 7px;
+  background-color: var(--bg-subpanel);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  cursor: col-resize;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, border-color 0.15s;
+  z-index: 15;
+}
+
+.vertical-splitter:hover,
+.vertical-splitter.dragging {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.vertical-splitter.sidebar-is-collapsed {
+  cursor: default;
+  width: 10px;
+  border-left: none;
+}
+
+button.sidebar-collapse-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 46px;
+  padding: 0;
+  border-radius: 4px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.56rem;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  z-index: 16;
+  opacity: 0.85;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+button.sidebar-collapse-handle:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+html[data-theme="dark"] button.sidebar-collapse-handle:hover {
+  color: #0f172a;
+}
+
+.schema-panel-header {
+  gap: 4px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.db-cylinders-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sidebar-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sidebar-header-actions button.btn-xs {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+aside.is-narrow .btn-session-lbl {
+  display: none;
+}
+
+aside.is-narrow .sidebar-header-actions button.btn-xs {
+  padding: 2px 7px;
+}
+
+.sidebar-block {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.schema-block {
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.vars-block {
+  height: 200px;
+  min-height: 130px;
+  background-color: var(--bg-subpanel);
+}
+
+.panel-title {
+  padding: 8px 14px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-subpanel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.schema-tree,
+.vars-list {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 0.88rem;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.db-node {
+  margin-bottom: 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px;
+  min-width: 0;
+}
+
+.db-node.active-db {
+  background-color: var(--bg-subpanel);
+  border-color: var(--border);
+}
+
+.db-node-header {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.db-node-header > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-node-header:hover {
+  color: var(--accent);
+}
+
+.active-tag {
+  flex-shrink: 0;
+  font-size: 0.63rem;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="dark"] .active-tag {
+  color: #0f172a;
+}
+
+.table-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.schema-tree,
+.vars-list {
+  padding: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.table-header {
+  padding: 6px 7px;
+  background: var(--bg-subpanel);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--table-title);
+  font-size: 0.82rem;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.table-header:hover {
+  background: var(--accent-soft);
+}
+
+.table-title-span {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.obj-left-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+
+.obj-name-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.table-header small {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+aside.is-narrow .table-header small {
+  display: none;
+}
+
+button.btn-table-query {
+  padding: 1px 5px;
+  font-size: 0.67rem;
+  white-space: nowrap;
+}
+
+.routine-item {
+  min-width: 0;
+  gap: 4px;
+}
+
+.routine-item-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+aside.is-narrow .routine-badge {
+  display: none;
+}
+
+button.btn-table-query {
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  height: 20px;
+  background-color: var(--bg-panel);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+button.btn-table-query:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+button.btn-show-ddl {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.72rem;
+  background-color: var(--bg-panel);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+button.btn-show-ddl:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] button.btn-show-ddl:hover {
+  color: #0f172a;
+}
+
+.routine-item-left {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routine-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] button.btn-table-query:hover {
+  color: #0f172a;
+}
+
+.column-list {
+  list-style: none;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.column-list li {
+  padding: 3px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.column-list li > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.column-list li:last-child {
+  border-bottom: none;
+}
+
+.col-type {
+  flex: 0 1 auto;
+  max-width: 52%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.vars-block .panel-title {
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+.vars-block .panel-title > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+
+.col-pk {
+  margin-right: 4px;
+}
+
+.routines-group {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.routines-group-title {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.03em;
+}
+
+.routine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-main);
+}
+
+.routine-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.var-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.var-name {
+  color: var(--accent);
+  font-weight: 600;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.var-value {
+  color: var(--text-main);
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================================================================= */
+/* 6. AREA PRINCIPALE DESTRA: EDITOR SQL E OVERLAY SYNTAX HIGHLIGHTING       */
+/* ========================================================================= */
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-panel);
+}
+
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  height: 45%;
+  min-height: 130px;
+  flex-shrink: 0;
+}
+
+.horizontal-splitter {
+  height: 7px;
+  background-color: var(--bg-subpanel);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  cursor: row-resize;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.15s;
+}
+
+.horizontal-splitter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.horizontal-splitter:hover,
+.horizontal-splitter.dragging {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.horizontal-splitter:hover::after,
+.horizontal-splitter.dragging::after {
+  background-color: var(--accent);
+  opacity: 1;
+}
+
+.editor-wrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-input);
+}
+
+#sqlHighlight,
+textarea#sqlInput {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 15px;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+}
+
+#sqlHighlight {
+  z-index: 1;
+  pointer-events: none;
+  color: var(--text-main);
+  background: transparent;
+}
+
+textarea#sqlInput {
+  z-index: 2;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text-main);
+  resize: none;
+  outline: none;
+}
+
+textarea#sqlInput::selection {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.tok-keyword {
+  color: var(--tok-keyword);
+  font-weight: 700;
+}
+
+.tok-func {
+  color: var(--tok-func);
+  font-weight: 600;
+}
+
+.tok-comment {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+
+.tok-string {
+  color: var(--tok-string);
+}
+
+.tok-number {
+  color: var(--tok-number);
+}
+
+.tok-var {
+  color: var(--tok-var);
+  font-weight: 600;
+}
+
+.autocomplete-box {
+  position: absolute;
+  z-index: 10;
+  min-width: 210px;
+  max-width: 300px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.ac-item {
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid var(--row-border);
+  color: var(--text-main);
+}
+
+.ac-item:last-child {
+  border-bottom: none;
+}
+
+.ac-item.active,
+.ac-item:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ac-item.active,
+html[data-theme="dark"] .ac-item:hover {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.ac-type {
+  font-size: 0.7rem;
+  opacity: 0.75;
+  margin-left: 10px;
+}
+
+/* ========================================================================= */
+/* 7. TOOLBAR ORGANIZZATA E PULSANTI                                         */
+/* ========================================================================= */
+.toolbar {
+  background-color: var(--bg-subpanel);
+  padding: 8px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border);
+  margin: 0 2px;
+}
+
+.history-selector-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 6px 0 8px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.history-selector-wrapper:focus-within {
+  border-color: var(--accent);
+}
+
+.history-selector-wrapper label {
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+select#queryHistorySelect {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  max-width: 185px;
+  height: 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+select#queryHistorySelect option {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+}
+
+button {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button:hover {
+  background-color: var(--bg-hover);
+}
+
+button.btn-xs {
+  padding: 2px 8px;
+  font-size: 0.73rem;
+  height: 24px;
+}
+
+button.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] button.btn-primary {
+  color: #0f172a;
+}
+
+button.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+button.btn-danger:hover {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+button.btn-theme {
+  font-weight: 600;
+  border-color: var(--border);
+  background-color: var(--bg-subpanel);
+}
+
+.shortcut-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ========================================================================= */
+/* 8. SEZIONE RISULTATI, TAB E GRIGLIA RECORD CON ESPORTAZIONE               */
+/* ========================================================================= */
+.results-section {
+  flex: 1;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}
+
+.results-tabs-bar {
+  padding: 5px 15px;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.results-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button.tab-btn {
+  height: 26px;
+  padding: 2px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+}
+
+button.tab-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+button.tab-btn.active {
+  background: var(--bg-panel);
+  color: var(--accent);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.results-container {
+  flex: 1;
+  padding: 15px;
+  overflow: auto;
+}
+
+.partial-exec-banner {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.status-box {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.status-box-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.status-box-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+button.btn-inspect-sql {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.72rem;
+  border-radius: 4px;
+  opacity: 0.55;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+button.btn-inspect-sql:hover,
+button.btn-inspect-sql.active {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.status-sql-drawer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed currentColor;
+}
+
+.status-sql-drawer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.status-sql-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+}
+
+html[data-theme="dark"] .status-sql-code,
+html[data-theme="extradark"] .status-sql-code,
+html[data-theme="forest"] .status-sql-code,
+html[data-theme="sage"] .status-sql-code,
+html[data-theme="amber"] .status-sql-code {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.status-success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.status-error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+}
+
+.table-wrapper {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.result-export-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  background-color: var(--bg-subpanel);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.result-export-buttons {
+  display: inline-flex;
+  gap: 5px;
+}
+
+button.btn-export-mini {
+  height: 22px;
+  padding: 1px 7px;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.table-scroll-area {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table.result-grid {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+table.result-grid th {
+  background-color: var(--bg-subpanel);
+  color: var(--text-main);
+  font-weight: 700;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  white-space: normal;
+  word-break: break-word;
+}
+
+table.result-grid td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--row-border);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.42;
+  vertical-align: top;
+  color: var(--text-main);
+}
+
+table.result-grid td.cell-compact {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+table.result-grid td.cell-sql-ddl {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+table.result-grid tr:hover td {
+  background-color: var(--accent-soft);
+}
+
+.null-val {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ========================================================================= */
+/* 9. SCHEMA RELAZIONALE INTERATTIVO (DRAG & DROP, ZOOM, PAN X/Y)            */
+/* ========================================================================= */
+.schema-diagram-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}
+
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.diagram-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoom-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 44px;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.diagram-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.diagram-palette-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 4px 0 6px;
+  background-color: var(--bg-subpanel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.diagram-palette-wrapper:focus-within {
+  border-color: var(--accent);
+}
+
+.diagram-palette-wrapper label {
+  font-size: 0.76rem;
+  line-height: 1;
+  user-select: none;
+}
+
+select#diagramThemeSelect {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  height: 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+select#diagramThemeSelect option {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+}
+
+.er-container {
+  flex: 1;
+  overflow: scroll;
+  background-color: var(--bg-app);
+  cursor: grab;
+  user-select: none;
+}
+
+.er-container.panning {
+  cursor: grabbing;
+}
+button.status-icon-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subpanel);
+  color: var(--text-main);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+button.status-icon-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+button.status-icon-btn.loading {
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #f59e0b;
+}
+
+button.status-icon-btn.ready {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #22c55e;
+}
+
+button.status-icon-btn.ready:hover {
+  border-color: #22c55e;
+  background-color: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+button.status-icon-btn.error {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #ef4444;
+}
+
+button.status-icon-btn.error:hover {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+/* ========================================================================= */
+/* 10. CHIAVE FK SIDEBAR & BOTTONI BISTABILI / TRI-STATO DIAGRAMMA ER        */
+/* ========================================================================= */
+.col-pk,
+.col-fk {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 0.78rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.col-fk {
+  filter: grayscale(100%) brightness(1.05) contrast(1.1);
+  opacity: 0.78;
+}
+
+.diagram-toolbar {
+  gap: 8px;
+  row-gap: 6px;
+}
+
+.diagram-hint {
+  flex: 1 1 180px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diagram-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background-color: var(--bg-subpanel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.diagram-toggle-btn {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+
+.diagram-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  display: block;
+}
+
+.diagram-toggle-btn:hover {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.diagram-toggle-btn.is-pressed {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}

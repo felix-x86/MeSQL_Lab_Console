@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeSql Lab Console (Browser Edition)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sql-asm.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Me<span>Sql</span> Lab Console</h1>
+    <div class="db-controls">
+      <button type="button" id="engineStatus" class="status-icon-btn loading" title="Caricamento motore SQL locale..." aria-label="Stato motore SQL e guida ambiente">⏳</button>
+
+      <div class="db-selector-wrapper" title="Database attualmente selezionato (equivalente a USE)">
+        <label for="dbSelect">DB:</label>
+        <select id="dbSelect"></select>
+      </div>
+
+      <div class="db-selector-wrapper" title="Carica un dataset didattico già popolato">
+        <label for="datasetSelect">Esempi:</label>
+        <select id="datasetSelect">
+          <option value="">-- Carica dataset --</option>
+        </select>
+      </div>
+
+      <button id="btnNewDb" title="Crea un nuovo DB mantenendo i precedenti">+ Nuovo DB</button>
+      <button id="btnRenameDb" title="Rinomina il DB attivo">Rinomina</button>
+      <button id="btnDumpSql" title="Esporta l'intero database attivo (schema + dati) in un file .sql">📄 Dump .sql</button>
+      <button id="btnExportDb" title="Salva il DB attivo su disco (.sqlite)">Esporta .sqlite</button>
+      <button id="btnImportDb" title="Carica un file .sqlite">Importa .sqlite</button>
+      <button id="btnDropDb" class="btn-danger btn-trash-red" title="Elimina il DB attivo">🗑️ Elimina DB</button>
+      <button id="btnThemeToggle" class="btn-theme btn-icon-only" title="Tema: Sistema (clicca per cambiare)" aria-label="Cambia tema">🌓</button>
+      <input type="file" id="fileInput" accept=".sqlite,.db,.sqlite3" style="display:none">
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Sidebar sinistra: Schema Database + Variabili di Sessione -->
+    <aside id="leftSidebar">
+      <div class="sidebar-block schema-block">
+        <div class="panel-title schema-panel-header">
+          <span class="db-cylinders-icon" title="Schema Database" aria-label="Schema Database">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </span>
+          <div class="sidebar-header-actions">
+            <button type="button" id="btnSaveSession" class="btn-xs btn-session-compact" title="Salva l'intera sessione nel browser (IndexedDB)">💾<span class="btn-session-lbl"> Salva</span></button>
+            <button type="button" id="btnRestoreSession" class="btn-xs btn-session-compact" title="Ripristina l'ultima sessione salvata nel browser">📂<span class="btn-session-lbl"> Ripristina</span></button>
+            <button type="button" id="btnRefreshSchema" class="btn-xs" title="Aggiorna albero schema">🔄</button>
+          </div>
+        </div>
+        <div class="schema-tree" id="schemaTree"></div>
+      </div>
+
+      <div class="sidebar-block vars-block">
+        <div class="panel-title">
+          <span>Variabili Sessione (@var)</span>
+          <button id="btnResetVars" class="btn-xs" title="Azzera tutte le variabili @var">Reset</button>
+        </div>
+        <div class="vars-list" id="varsList">
+          <div class="empty-hint">Nessuna variabile attiva.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Splitter verticale ridimensionabile + maniglia centrale collassa/espandi sidebar -->
+    <div id="sidebarSplitter" class="vertical-splitter" role="separator" aria-orientation="vertical" title="Trascina il bordo per ridimensionare la barra laterale (doppio click per ripristinare)">
+      <button type="button" id="btnToggleSidebar" class="sidebar-collapse-handle" title="Collassa barra laterale" aria-label="Collassa o espandi barra laterale">◀</button>
+    </div>
+
+    <!-- Area destra: Editor SQL + Risultati / Schema Relazionale -->
+    <main>
+      <div class="editor-section">
+        <div class="panel-title">
+          <span>Editor SQL (Sintassi MySQL compatibile)</span>
+          <span>Seleziona un blocco per esecuzione parziale</span>
+        </div>
+
+        <div class="editor-wrapper">
+          <pre id="sqlHighlight" aria-hidden="true"><code id="sqlHighlightCode"></code></pre>
+          <textarea id="sqlInput" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Scrivi qui i tuoi comandi SQL...">-- Esempio didattico completo:
+CREATE DATABASE IF NOT EXISTS scuola;
+USE scuola;
+
+CREATE TABLE studenti (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  matricola VARCHAR(10) NOT NULL UNIQUE COMMENT 'Codice univoco studente',
+  nome VARCHAR(50) NOT NULL,
+  cognome VARCHAR(50) NOT NULL,
+  indirizzo ENUM('Informatica', 'Elettronica', 'Meccanica') DEFAULT 'Informatica',
+  data_iscrizione DATETIME DEFAULT NOW(),
+  PRIMARY KEY (id),
+  INDEX idx_cognome (cognome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE voti (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  studente_id INT UNSIGNED NOT NULL,
+  materia VARCHAR(40) NOT NULL,
+  voto DECIMAL(4,2) NOT NULL,
+  FOREIGN KEY (studente_id) REFERENCES studenti(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+INSERT INTO studenti (matricola, nome, cognome, indirizzo) VALUES
+  ('MAT001', 'Luca', 'Bianchi', 'Informatica'),
+  ('MAT002', 'Giulia', 'Verdi', 'Elettronica');
+
+INSERT INTO voti (studente_id, materia, voto) VALUES
+  (1, 'Basi di Dati', 8.50),
+  (1, 'Sistemi e Reti', 7.75),
+  (2, 'Elettrotecnica', 9.00);
+
+SET @soglia_merito = 8.0;
+SELECT @media_classe := ROUND(AVG(voto), 2) FROM voti;
+
+SELECT s.matricola,
+       CONCAT(s.nome, ' ', s.cognome) AS nominativo,
+       v.materia, v.voto,
+       IF(v.voto >= @soglia_merito, 'Merito', 'Sufficiente') AS fascia,
+       DATE_FORMAT(s.data_iscrizione, '%d/%m/%Y') AS iscritto_il
+FROM studenti s
+JOIN voti v ON s.id = v.studente_id;</textarea>
+          <div id="autocompleteBox" class="autocomplete-box hidden"></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="btn-primary" id="btnRun">▶ Esegui SQL</button>
+            <span class="shortcut-hint">Ctrl + Invio</span>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="history-selector-wrapper" title="Cronologia degli ultimi script SQL eseguiti">
+              <label for="queryHistorySelect">📜</label>
+              <select id="queryHistorySelect" aria-label="Cronologia query eseguite">
+                <option value="">Cronologia (0)</option>
+              </select>
+            </div>
+
+            <div class="toolbar-group">
+              <button id="btnLoadSql" title="Apri un file .sql dal computer">📂 Carica .sql</button>
+              <button id="btnSaveSql" title="Salva il contenuto dell'editor come file .sql">💾 Scarica .sql</button>
+            </div>
+
+            <span class="toolbar-divider" aria-hidden="true"></span>
+
+            <button id="btnClearEditor" class="btn-danger" title="Svuota l'editor (richiede conferma)">🗑️ Pulisci Editor</button>
+          </div>
+
+          <input type="file" id="sqlFileInput" accept=".sql,.txt" style="display:none">
+        </div>
+      </div>
+
+      <div id="mainSplitter" class="horizontal-splitter" role="separator" aria-orientation="horizontal" title="Trascina per ridimensionare Editor e Risultati (doppio click per ripristinare)"></div>
+
+      <div class="results-section">
+        <div class="panel-title results-tabs-bar">
+          <div class="tab-buttons">
+            <button type="button" id="tabBtnOutput" class="tab-btn active">📊 Risultati &amp; Messaggi</button>
+            <button type="button" id="tabBtnEr" class="tab-btn">📐 Schema Relazionale</button>
+          </div>
+          <div class="results-actions">
+            <span id="execTime"></span>
+            <button type="button" id="btnClearResults" class="btn-xs" title="Svuota l'area risultati">🧹 Pulisci Risultati</button>
+          </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+          <div class="empty-hint">
+            Premi <strong>Esegui SQL</strong> (oppure <code>Ctrl + Invio</code>) per eseguire lo script.
+          </div>
+        </div>
+
+        <div class="schema-diagram-wrapper hidden" id="erDiagramWrapper">
+          <div class="diagram-toolbar">
+            <div class="diagram-toolbar-group">
+              <button type="button" class="btn-xs" id="btnZoomOut" title="Riduci zoom">➖</button>
+              <span class="zoom-label" id="diagramZoomLabel">100%</span>
+              <button type="button" class="btn-xs" id="btnZoomIn" title="Aumenta zoom">➕</button>
+              <button type="button" class="btn-xs" id="btnAutoLayout" title="Disponi automaticamente le tabelle in base alle relazioni Foreign Key">✨ Auto-Disponi</button>
+              <button type="button" class="btn-xs" id="btnZoomReset" title="Reimposta zoom e posizioni">Reset Vista</button>
+            </div>
+
+            <div class="diagram-toolbar-group diagram-toggle-group" role="group" aria-label="Opzioni visualizzazione diagramma">
+              <button type="button" class="btn-xs diagram-toggle-btn is-pressed" id="btnErTogUx" aria-pressed="true" title="Mostra/nascondi vincoli UNIQUE [UX]">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="8" cy="6" r="3.2"/>
+                  <path d="M5.8 8.6L4.5 14l3.5-1.8L11.5 14l-1.3-5.4"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-xs diagram-toggle-btn is-pressed" id="btnErTogIx" aria-pressed="true" title="Mostra/nascondi indici [IX]">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M3 4h10M3 8h7M3 12h5"/>
+                  <path d="M12.5 7.5v5M10.5 10.5l2 2 2-2"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-xs diagram-toggle-btn is-pressed" id="btnErTogType" aria-pressed="true" title="Mostra/nascondi tipi di dato delle colonne">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M5 4L2 8l3 4M11 4l3 4-3 4M9 3.5l-2 9"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-xs diagram-toggle-btn is-pressed" id="btnErTogNull" aria-pressed="true" title="Mostra/nascondi nullabilità (NN / NULL)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.2"/>
+                  <path d="M4.2 11.8L11.8 4.2"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-xs diagram-toggle-btn is-pressed" id="btnErTogGrid" aria-pressed="true" title="Stile griglia: Punteggiata (clicca per Reticolo)">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <circle cx="4" cy="4" r="1.15"/><circle cx="8" cy="4" r="1.15"/><circle cx="12" cy="4" r="1.15"/>
+                  <circle cx="4" cy="8" r="1.15"/><circle cx="8" cy="8" r="1.15"/><circle cx="12" cy="8" r="1.15"/>
+                  <circle cx="4" cy="12" r="1.15"/><circle cx="8" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/>
+                </svg>
+              </button>
+            </div>
+
+            <span class="diagram-hint">Trascina i riquadri per riposizionarli • Trascina lo sfondo o usa le barre per scorrere</span>
+            <div class="diagram-toolbar-group" style="margin-left: auto;">
+              <div class="diagram-palette-wrapper" title="Schema colori del diagramma (indipendente dal tema della pagina e mantenuto nell'esportazione)">
+                <label for="diagramThemeSelect">🎨</label>
+                <select id="diagramThemeSelect" aria-label="Schema colori diagramma">
+                  <option value="classic">1. Classic MySQL</option>
+                  <option value="blueprint">2. Blueprint Tecnico</option>
+                  <option value="midnight">3. Midnight Neon</option>
+                  <option value="forest">4. Emerald Forest</option>
+                  <option value="dracula">5. Dracula Viola</option>
+                  <option value="nord">6. Nord Arctic</option>
+                  <option value="solarized">7. Solarized Sabbia</option>
+                  <option value="sunset">8. Sunset Terracotta</option>
+                  <option value="slate">9. Monochrome Slate</option>
+                  <option value="contrast">10. High Contrast Print</option>
+                </select>
+              </div>
+              <button type="button" class="btn-xs" id="btnExportSvg" title="Scarica vettoriale SVG">🖼️ Esporta SVG</button>
+              <button type="button" class="btn-xs" id="btnExportPng" title="Scarica immagine PNG">📷 Esporta PNG</button>
+            </div>
+          </div>
+          <div class="er-container" id="erDiagramContainer"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Finestra Modale Informazioni & Architettura -->
+  <div id="infoModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🗄️</span>
+          <h2 id="infoModalTitle">MeSql Lab Console — Ambiente SQL Locale</h2>
+        </div>
+        <button type="button" id="btnCloseInfoModal" class="btn-icon-only" title="Chiudi finestra (Esc)" aria-label="Chiudi">✖</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-status-banner" id="modalEngineSummary">
+          🟢 Motore SQLite/ASM locale attivo — Nessuna dipendenza di rete richiesta.
+        </div>
+        <div class="modal-grid">
+          <div class="modal-box">
+            <h3>⚙️ Funzionalità Supportate</h3>
+            <ul>
+              <li><strong>DDL &amp; DML MySQL:</strong> <code>AUTO_INCREMENT</code>, <code>ENUM</code>, <code>FOREIGN KEY</code>, <code>VIEW</code>, <code>INSERT IGNORE</code>, <code>ON DUPLICATE KEY UPDATE</code>.</li>
+              <li><strong>Motore Procedurale:</strong> <code>CREATE PROCEDURE</code>, <code>CREATE FUNCTION</code> (UDF), <code>TRIGGER</code> (<code>BEFORE/AFTER</code>, <code>NEW/OLD</code>, <code>SIGNAL</code>), <code>CURSOR</code> e <code>HANDLER</code>.</li>
+              <li><strong>Persistenza Locale:</strong> Snapshot multi-DB su <code>IndexedDB</code>, cronologia query ed export <code>.sql</code> / <code>.sqlite</code> / <code>CSV</code> / <code>JSON</code> / <code>XML</code>.</li>
+            </ul>
+          </div>
+          <div class="modal-box">
+            <h3>⌨️ Scorciatoie &amp; Suggerimenti</h3>
+            <ul>
+              <li><strong>Ctrl + Invio:</strong> Esegue l'intero script oppure solo il blocco selezionato nell'editor.</li>
+              <li><strong>Doppio click su tabella/colonna:</strong> Inserisce l'identificativo direttamente al cursore.</li>
+              <li><strong>Icona 📄 nella sidebar:</strong> Mostra subito il codice <code>SHOW CREATE</code> dell'oggetto.</li>
+              <li><strong>Bordo sinistro / centrale:</strong> Trascina per ridimensionare i pannelli, doppio click per ripristinare.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-footer-note">Modalità Standalone Offline (sql-asm.js)</span>
+        <button type="button" id="btnModalOk" class="btn-primary">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="datasets.js"></script>
+  <script src="routines-engine.js"></script>
+  <script src="editor-enhancements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
